@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Room Booking</title>
+</head>
+<body>
+    <h1>Welcome to Our Hotel</h1>
+
+    <!-- Booking Form -->
+    <form action="/book" method="POST">
+        <label>Name: <input type="text" name="name" required></label><br>
+        <label>Email: <input type="email" name="email" required></label><br>
+
+        <!-- Dropdown for Room Types -->
+        <label>Room Type:
+            <select name="room" required>
+                <option value="Simple 2 Beds Room">Simple 2 Beds Room - ₹5,000/night</option>
+                <option value="Deluxe Room">Deluxe Room - ₹8,000/night</option>
+                <option value="Family Room">Family Room - ₹12,000/night</option>
+                <option value="Luxury Suite">Luxury Suite - ₹15,000/night</option>
+            </select>
+        </label><br>
+
+        <!-- Stay Duration -->
+        <label>Nights: <input type="number" name="nights" min="0" required></label><br>
+        <label>Days: <input type="number" name="days" min="0" required></label><br>
+
+        <button type="submit">Book Now</button>
+    </form>
+
+    <hr>
+
+    <!-- Admin Upload -->
+    <h2>Admin: Upload Room Photo</h2>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="room_image" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+    <a href="/dashboard">Go to Admin Dashboard</a>
+</body>
+</html>
